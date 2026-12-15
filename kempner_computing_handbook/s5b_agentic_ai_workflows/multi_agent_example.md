@@ -155,7 +155,7 @@ sbatch slurm/multi_loop.sbatch
 
 Wave 1 runs the plan that you read. For each later wave, the planner plans, the code and the critic check the plan, and the loop script submits one array job. This is the pattern of {ref}`Run an agent unattended in a batch job <agentic_ai:unattended_batch_job>`.
 
-- **Watch.** Run `tail -f logs/prune-multi-loop_<job_id>.out`. Do not turn on remote control; see {ref}`Remote control <agentic_ai:remote_control>`.
+- **Watch.** Run `tail -f logs/prune-multi-loop_<job_id>.out`.
 - **End.** When the loop job is done, its log ends with `final steps done: see state_multi/summary.json, final_report.md, and audit.json`.
 - **Stop.** Run `scancel <loop_job_id>`. The loop script cancels its array job. Check with `squeue --me` that no `prune-round` task is left.
 - **Continue.** Submit the loop job again. It counts the GPU minutes of the canceled tasks, and it continues the search.

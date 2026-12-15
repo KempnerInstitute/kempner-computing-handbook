@@ -74,7 +74,7 @@ Before you start Claude Code in the project directory, read its agent configurat
 
 :::{dropdown} What to read, and what to check
 - **`AGENTS.md` and `CLAUDE.md`.** The instructions for the agent; see {ref}`Project instructions <agentic_ai:project_instructions>`. `CLAUDE.md` holds only the line `@AGENTS.md`.
-- **`.claude/settings.json`.** The allow list holds only `squeue -j`, `sacct -j`, the tests, and the check command. The ask list holds `sbatch`, `srun`, `salloc`, `scancel`, `scontrol`, and `scrontab`. The deny list blocks edits of tracked files, `cluster.env`, and the output directories, and reads of `cluster.env`, the command log, and credential files. Also check that `blockReadsOutsideWorkingDirectories` is `true`, that the sandbox is on, that `disableRemoteControl` is `true`, and that the `env` block sets only `DISABLE_AUTOUPDATER`.
+- **`.claude/settings.json`.** The allow list holds only `squeue -j`, `sacct -j`, the tests, and the check command. The ask list holds `sbatch`, `srun`, `salloc`, `scancel`, `scontrol`, and `scrontab`. The deny list blocks edits of tracked files, `cluster.env`, and the output directories, and reads of `cluster.env`, the command log, and credential files. Also check that `blockReadsOutsideWorkingDirectories` is `true`, that the sandbox is on, and that the `env` block sets only `DISABLE_AUTOUPDATER`.
 - **`.claude/hooks/guard.sh`.** The hook from {ref}`Hooks <agentic_ai:hooks>`. It blocks `scancel` and recursive deletes. A second hook writes each command to `logs/agent-commands.log`.
 - **`.claude/skills/`.** Three skills: `check-round` for this project, and two skills from {doc}`Coding Agent Skills <../s2_swe_for_research/coding_agent_skills>`.
 - **`slurm/`, `prompts/`, `src/pruning_example/loop.py`, and `finish.py`.** The job scripts, the prompts, and the code of the unattended phase.
@@ -204,7 +204,7 @@ The loop script also stops when a job waits more than 45 minutes in the queue, o
 - **One job, not a chain.** One loop job is easier to watch and to stop than the dependent jobs of {ref}`Chain agent runs with SLURM <agentic_ai:chain_runs_slurm>`. It holds only 2 CPUs and 8 GB.
 :::
 
-- **Watch.** Use `tail -f logs/prune-loop_<job_id>.out`, `state/history.tsv`, and `state/ledger.tsv`. Do not turn on remote control; see {ref}`Remote control <agentic_ai:remote_control>`.
+- **Watch.** Use `tail -f logs/prune-loop_<job_id>.out`, `state/history.tsv`, and `state/ledger.tsv`.
 - **End.** When the loop job is done, its log ends with `final steps done: see state/summary.json and state/final_report.md`.
 - **Stop.** Run `scancel <loop_job_id>`. The loop script cancels its own round job and writes `state/summary.json`. Check with `squeue --me` that the round job is gone. The next loop job counts the GPU minutes of the canceled job.
 - **Finish later.** After an early stop, `sbatch slurm/loop.sbatch --finish` runs only the final steps. It keeps the selected round. After the final steps, the loop job refuses to start in the same state directory.
