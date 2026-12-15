@@ -41,10 +41,6 @@ To keep your credentials safe:
 - Keep your two-factor (OpenAuth) device secure, and never share one-time codes. See the {doc}`New User Checklist <../s1_high_performance_computing/kempner_cluster/new_user_checklist>` for setup.
 - Report a suspected account compromise immediately; see {ref}`Reporting a concern <security_and_compliance:reporting_a_concern>`.
 
-```{warning}
-**Remote control of AI agents.** Some AI agents let you drive a running session from a phone or a browser, including Claude Code's Remote Control, `codex remote-control`, and the ChatGPT app's remote connections. On the cluster, a session with remote control on can be steered from any device signed in to your AI account, without the FASRC login and two-factor authentication that normally protect your cluster account. Remote control bypasses normal cluster authentication, so do not turn it on for sessions on the cluster; see {ref}`Prohibited activities <security_and_compliance:prohibited_activities>` and {ref}`Remote control <agentic_ai:remote_control>`.
-```
-
 (security_and_compliance:data_classification)=
 ## Data classification and what the cluster can host
 
