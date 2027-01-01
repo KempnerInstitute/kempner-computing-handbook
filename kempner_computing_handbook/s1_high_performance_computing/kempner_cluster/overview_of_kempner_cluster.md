@@ -75,4 +75,16 @@ For a full walkthrough with screenshots, see {doc}`KempnerInsight Cluster Monito
 
 ## Where is the Kempner Institute AI Cluster located physically?
 
-The cluster is located at the [Massachusetts Green High Performance Computing Center](https://mghpcc.org) (MGHPCC) in Holyoke, MA. This is a state-of-the-art data center that is shared among the Boston-area universities. It runs off of hydropower, making it one of the “greenest” computing centers in the world. FASRC also provides co-located [storage resources](https://docs.rc.fas.harvard.edu/kb/data-storage-workflow-rdm/) at MGHPCC.
+The cluster is located at the [Massachusetts Green High Performance Computing Center](https://mghpcc.org) (MGHPCC) in Holyoke, MA. This is a state-of-the-art data center that is shared among the Boston-area universities. It runs off of hydropower, making it one of the “greenest” computing centers in the world. FASRC also provides storage at MGHPCC.
+
+## Where should I put my training files?
+
+| Files | Where to put them |
+| --- | --- |
+| Source code and small configuration files | Your home directory |
+| Datasets staged for a run and intermediate files you can recreate | Your lab's temporary scratch space |
+| Checkpoints needed to resume a run and results you plan to keep | Your lab's persistent directory |
+
+A checkpoint on scratch can disappear between runs. Copy the checkpoint you need to persistent storage and check that the next job can read it before you rely on it for a restart.
+
+See {doc}`Storage Options <../storage_and_data_transfer/understanding_storage_options>` for paths, quotas and the scratch retention policy. For moving data to or from the cluster, see {doc}`Data Transfer <../storage_and_data_transfer/data_transfer>`.
